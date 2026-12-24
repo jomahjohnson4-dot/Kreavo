@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Headerpage from "@/components/Header/Headerpage";
+import Footerpage from "@/components/Footer/Footerpage";
+
+import customfont from "next/font/local";
+
+const custom = customfont({
+  src: "../public/Fonts/BagelFatOne-Regular.ttf",
+  variable: "--font-custom",
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,9 +31,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${custom.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body
+      
+      className="min-h-full flex flex-col  ">
+        
+        <Headerpage/>
+        <main className="flex-grow">{children}</main>
+        <Footerpage/>
+      </body>
     </html>
   );
 }
